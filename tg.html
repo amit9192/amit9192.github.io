@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ארוחת חג 🦃</title>
+<style>
+:root{--bg:#faf6f0;--card:#fff;--tx:#2b2118;--mu:#7a6a5a;--ac:#c2571a;--ok:#2e7d4f;--bd:#e6dccf;--al:#d32f2f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1511;--card:#261f19;--tx:#f3ebe1;--mu:#b3a493;--ac:#f08a4b;--ok:#6cc08b;--bd:#3a3027;--al:#ff6b6b}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,"Segoe UI",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:10px 14px 6px;border-bottom:1px solid var(--bd)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:20px;margin:0;flex:1}
+#clock{font-variant-numeric:tabular-nums;color:var(--mu);direction:ltr}
+#lg{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:4px 10px}
+nav{display:flex;gap:6px;margin-top:8px}
+nav button{flex:1;padding:8px 4px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:15px}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#timers{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.tm{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--ac);border-radius:10px;padding:6px 10px;font-weight:600}
+.tm.done{background:var(--al);color:#fff;border-color:var(--al);animation:b 1s infinite}
+@keyframes b{50%{opacity:.5}}
+.tm button{border:0;background:none;color:inherit;font-size:18px}
+main{padding:10px 14px 60px;max-width:720px;margin:auto}
+.it{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.it.next{border:2px solid var(--ac)}
+.it.dn{opacity:.55}
+.r{display:flex;gap:10px;align-items:center}
+.t{font-weight:700;color:var(--ac);min-width:46px;font-variant-numeric:tabular-nums}
+.ti{flex:1;font-weight:700}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--ok)}
+.tb{margin-top:8px;padding:6px 12px;border:1px solid var(--ac);color:var(--ac);background:none;border-radius:8px;font-size:15px}
+h2{font-size:16px;margin:16px 0 6px;color:var(--ac)}
+label.sh{display:flex;gap:10px;align-items:flex-start;padding:6px 2px;color:var(--mu);font-size:15px}
+main>label.sh{color:var(--tx);border-bottom:1px solid var(--bd);align-items:center;font-size:16px}
+label.sh.c span{text-decoration:line-through;opacity:.5}
+.rs{margin-top:20px;color:var(--mu);background:none;border:1px solid var(--bd);border-radius:8px;padding:6px 12px}
+nav button{font-size:14px}.ow{font-size:13px;color:var(--ac);font-weight:600}select,input[type=text],input[type=time]{font:inherit;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);max-width:100%}select{margin-top:6px}input[type=text]{flex:1}
+input[type=time]{direction:ltr}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><h1 id="tt"></h1><span id="clock"></span><button id="lg">EN</button></div>
+<nav><button data-v="s" class="on"></button><button data-v="r"></button><button data-v="h"></button><button data-v="w"></button></nav>
+<div id="timers"></div>
+</header>
+<main id="m"></main>
+<script>
+var U={av:"זמינות|Availability",fr:"מ־|From ",to:"עד|To ",cx:"משימות מחוץ לזמינות|Tasks outside availability",sy:"סנכרון בין מכשירים|Sync between devices",ex:"העתק קוד|Copy code",im:"טען קוד|Load code",w:"צוות|Team",all:"כולם|Everyone",none:"— ללא —|— none —",add:"הוספה|Add",pp:"אנשים|People",rc:"אחראי ברירת מחדל לכל מתכון|Default owner per recipe",ph:"שם|Name",def:"לפי המתכון|Recipe default",title:"🦃 ארוחת חג · 18:00|🦃 Thanksgiving · 18:00",s:"לפי שעה|By time",r:"לפי מתכון|By recipe",h:"קניות|Shopping",tm:"⏱ טיימר |⏱ Timer ",min:" דק׳| min",done:"סיום!|Done!",rs:"איפוס הכול|Reset all",cf:"לאפס את כל הסימונים?|Reset all checkmarks?"};
+var RN=["הודו: צלייה ובדיקה|Turkey: roasting","פאי דלעת|Pumpkin pie","סטאפינג|Stuffing","רוטב חמוציות|Cranberry sauce","גרייבי|Gravy","פירה ושעועית|Mash & green beans","כללי|General","הודו: הכנות מראש|Turkey: advance prep"];var RK=[0,2,3,4,5,6,7,1];
+var S=[
+["10:00",7,"הודו: ייבוש במלח|Turkey: dry brine",["מייבשים את החזה בנייר סופג|Pat the breast dry with paper towels","משפשפים ב-1 כף מלח גס וכפית פלפל|Rub with 1 tbsp coarse salt and 1 tsp pepper","לתינוקת: מפרישים נתח קטן לפני המלח (בלי מלח)|For the baby: set aside a small piece before salting (no salt)","מניחים במקרר לא מכוסה עד 15:00|Refrigerate uncovered until 15:00"],0],
+["10:10",1,"דלעת: קלייה|Pumpkin: roast",["מחממים תנור ל-190°|Preheat oven to 190°C","חותכים כ-1 ק״ג דלעת לקוביות|Cut about 1 kg pumpkin into cubes","מערבבים עם מעט שמן זית וקורט מלח|Toss with a little olive oil and a pinch of salt","אופים 40 דק׳ עד שסכין נכנסת בקלות|Roast 40 min, until a knife slides in easily"],40],
+["10:25",2,"חלה: חיתוך ויבוש|Challah: cube and dry",["חותכים את החלה לקוביות|Cut the challah into cubes","מפזרים על תבנית ומשאירים על השיש|Spread on a tray and leave on the counter"],0],
+["10:35",1,"פאי: הכנת התבנית|Pie: prepare the crust",["משמנים קלות תבנית אמייל 24 ס״מ|Lightly grease the 24 cm enamel pan","מרפדים בבצק עד גובה 3–4 ס״מ בדפנות|Line with dough, 3–4 cm up the sides","דוקרים את התחתית במזלג|Prick the bottom with a fork","שומרים במקרר עד המילוי (בלי אפיית בסיס)|Keep in the fridge until filling (no blind baking)"],0],
+["11:30",3,"רוטב חמוציות|Cranberry sauce",["בסיר קטן: 350–400 גרם פירות יער, ¾ כוס סוכר, ½ כוס מיץ תפוזים, גרידה מחצי תפוז, קורט קינמון|In a small pot: 350–400 g berries, ¾ cup sugar, ½ cup orange juice, zest of ½ orange, pinch of cinnamon","מביאים לרתיחה|Bring to a boil","מנמיכים אש ומבשלים 12–15 דק׳ עד שמסמיך|Lower heat and simmer 12–15 min until thick","מעבירים לקערה ומצננים|Transfer to a bowl and cool"],15],
+["10:50",1,"מחית דלעת|Pumpkin purée",["מוציאים את הדלעת מהתנור|Take the pumpkin out of the oven","טוחנים בבלנדר מוט עד חלק|Blend with a stick blender until smooth","מודדים 2 כוסות. אם נראית רטובה מאוד, מאדים במחבת 3–4 דק׳|Measure 2 cups. If very wet, cook in a pan 3–4 min to evaporate","מעלים תנור ל-200° ומחממים בו מגש אפייה ריק במדף התחתון|Raise oven to 200°C and heat an empty baking tray on the lowest rack"],0],
+["11:10",1,"פאי: מילוי ואפייה|Pie: filling and baking",["טורפים: 2 כוסות מחית, ¾ כוס סוכר חום, 3 ביצים|Whisk: 2 cups purée, ¾ cup brown sugar, 3 eggs","מוסיפים 1.5 כפית קינמון, ½ כפית ג׳ינג׳ר, ¼ כפית אגוז מוסקט, קורט ציפורן ומלח, 1 כפית וניל|Add 1.5 tsp cinnamon, ½ tsp ginger, ¼ tsp nutmeg, a pinch of clove and salt, 1 tsp vanilla","מנערים את פחית קרם הקוקוס, מוסיפים וטורפים לבלילה חלקה|Shake the coconut cream can, add and whisk smooth","יוצקים לבצק הגולמי|Pour into the raw crust","מניחים על המגש החם במדף התחתון ואופים ב-200° ל-15 דק׳|Place on the hot tray, lowest rack, bake at 200°C for 15 min"],15],
+["11:25",1,"פאי: הנמכת חום|Pie: lower the heat",["מנמיכים ל-175°|Lower oven to 175°C","אופים עוד 40–45 דק׳|Bake 40–45 more min","מוכן כשהשוליים יציבים והמרכז מעט רוטט|Done when edges are set and the center jiggles slightly"],40],
+["11:45",2,"חלה: בדיקת יובש|Challah: check dryness",["אם הקוביות עדיין רכות, אופים על תבנית 10 דק׳ ליד הפאי|If cubes are still soft, bake on a tray 10 min next to the pie","אם יבשות, מדלגים|If already dry, skip"],10],
+["12:00",2,"סטאפינג: הכנה|Stuffing: prepare",["מטגנים 2 בצלים ו-4 גבעולי סלרי קצוצים ב-⅓ כוס שמן זית 10 דק׳|Fry 2 chopped onions and 4 celery stalks in ⅓ cup olive oil for 10 min","מוסיפים 2 שיני שום, תפוח ירוק בקוביות, 1 כף מרווה, 1 כף טימין, ¼ כוס פטרוזיליה ל-3 דק׳|Add 2 garlic cloves, diced green apple, 1 tbsp sage, 1 tbsp thyme, ¼ cup parsley for 3 min","מערבבים עם החלה, חופן חמוציות מיובשות, מלח ופלפל|Mix with the challah, a handful of dried cranberries, salt and pepper","מוסיפים 1 ביצה טרופה|Add 1 beaten egg","יוצקים כ-2 כוסות ציר חם בהדרגה עד שלח ולא מימי|Pour in about 2 cups hot broth gradually until moist, not soggy","מעבירים לתבנית משומנת, מכסים ושומרים במקרר|Transfer to a greased pan, cover, refrigerate"],10],
+["12:10",1,"פאי: צינון|Pie: cooling",["מוציאים את הפאי לשיש|Take the pie out onto the counter","ב-13:00 מעבירים למקרר|At 13:00 move it to the fridge","אם מקציפים קרם קוקוס: פחית שנייה למקרר עכשיו|If whipping coconut cream: put a second can in the fridge now"],0],
+["12:35",5,"שעועית ירוקה: חליטה|Green beans: blanch",["מקטמים ומחלטים 4 דק׳ במים רותחים מומלחים|Green beans: trim and blanch 4 min in boiling salted water","מעבירים מיד למי קרח ל-2 דק׳, מסננים ושומרים במקרר|Move straight to ice water for 2 min, drain, refrigerate"],4],
+["13:00",6,"☕ הפסקה עד 15:00|☕ Break until 15:00",["נוחו, אכלו משהו קל וסדרו את המטבח|Rest, eat something light, tidy the kitchen"],0],
+["15:00",7,"הודו: תיבול|Turkey: seasoning",["מוציאים מהמקרר ומייבשים|Take out of the fridge and pat dry","מערבבים ⅓ כוס שמן זית, 4 שיני שום כתושות, 1 כף חרדל, 1 כף מייפל (לא דבש לתינוק מתחת לגיל שנה), 1 כפית פפריקה, טימין ורוזמרין|Mix ⅓ cup olive oil, 4 crushed garlic cloves, 1 tbsp mustard, 1 tbsp maple (no honey for a baby under 1), 1 tsp paprika, thyme, rosemary","מורחים בנדיבות על כל המשטח|Rub generously over the whole surface","מניחים בתבנית על בצל ברבעים, מוסיפים ½ כוס ציר, מכסים ברפיון|Place in a pan on quartered onion, add ½ cup broth, cover loosely"],0],
+["15:45",7,"חימום תנור ל-220°|Preheat oven to 220°C",["מדליקים תנור ל-220°|Turn the oven to 220°C"],0],
+["16:00",0,"הודו נכנס לתנור|Turkey into the oven",["ללא כיסוי, ב-220° ל-10 דק׳ בלבד (בלי עור הוא מתייבש מהר)|Uncovered at 220°C for only 10 min (skinless dries out fast)"],10],
+["16:10",0,"הודו: כיסוי והנמכה|Turkey: cover and lower",["מכסים בנייר אפייה ועליו נייר כסף|Cover with parchment, then foil","מנמיכים ל-160°|Lower to 160°C","אפשר להשקות בנוזלי התבנית כל 30 דק׳|Optionally baste with pan juices every 30 min"],0],
+["16:30",2,"סטאפינג: יוצא מהמקרר|Stuffing: out of the fridge",["מוציאים לשיש להתחמם מעט|Take it out to lose the chill"],0],
+["16:50",2,"סטאפינג: נכנס לתנור|Stuffing: into the oven",["מכסים בנייר כסף ומניחים ליד ההודו (160°)|Cover with foil and place next to the turkey (160°C)","אופים 35 דק׳|Bake 35 min"],35],
+["17:00",0,"הודו: בדיקת חום|Turkey: check temperature",["מחדירים מדחום לחלק העבה|Insert a thermometer into the thickest part","מוציאים ב-71–72° (הוא ממשיך לעלות במנוחה)|Remove at 71–72°C (it keeps rising while resting)","אם נמוך, בודקים שוב כל 10 דק׳|If lower, recheck every 10 min","מכסים בנייר כסף למנוחה של 20–40 דק׳|Cover with foil and rest 20–40 min"],0],
+["17:10",5,"תפוחי אדמה: בישול|Potatoes: cook",["מדליקים אש מתחת לסיר|Turn on the heat under the pot","מביאים לרתיחה (כ-10 דק׳)|Bring to a boil (about 10 min)","מבשלים עוד 20 דק׳ עד שרכים|Simmer another 20 min until tender"],30],
+["17:25",2,"סטאפינג: השחמה|Stuffing: browning",["מסירים את נייר הכסף|Remove the foil","מעלים תנור ל-180° ואופים 20 דק׳|Raise the oven to 180°C and bake 20 min"],20],
+["17:30",4,"גרייבי|Gravy",["מעבירים את ההודו לקרש ומסננים את נוזלי התבנית לסיר (בחזה בלי עור יש מעט)|Move the turkey to a board and strain the pan juices into a pot (a skinless breast gives little)","מוסיפים 1.5–2 כוסות ציר חם|Add 1.5–2 cups hot broth","מערבבים 2 כפות קורנפלור ב-¼ כוס ציר קר ומוסיפים תוך בחישה|Mix 2 tbsp cornstarch with ¼ cup cold broth and whisk in","מרתיחים 3 דק׳ עד שמסמיך|Boil 3 min until thickened","אפשר למעוך פנימה את הבצל הצלוי מהתבנית לטעם|Optionally press the roasted onion from the pan in for flavor","מתקנים מלח ופלפל|Adjust salt and pepper"],3],
+["17:40",5,"פירה|Mashed potatoes",["שומרים כוס ממי הבישול ומסננים|Save 1 cup of cooking water, then drain","מפרישים מנה לתינוקת בלי מלח|Set aside an unsalted portion for the baby","מועכים את השאר עם הבצל, 3–4 כפות שמן זית ומי בישול|Mash the rest with the onion, 3–4 tbsp olive oil and cooking water","מתבלים במלח ופלפל|Season with salt and pepper"],0],
+["17:50",5,"שעועית ירוקה|Green beans",["מקפיצים 2 כפות שמן זית ו-2 שיני שום פרוסות 30 שניות|Sauté 2 tbsp olive oil and 2 sliced garlic cloves for 30 sec","מוסיפים שעועית ומקפיצים 4–5 דק׳ עם מלח גס|Add the beans and sauté 4–5 min with coarse salt","מפזרים שקדים קלויים (לא לילדות)|Top with toasted almonds (not for the little ones)"],5],
+["17:50",1,"קצפת לפאי|Pie topping",["מקציפים קרם קוקוס קר (רק החלק הסמיך) או שמנת צמחית שכתוב עליה פרווה|Whip chilled coconut cream (solid part only) or a whipping cream labeled pareve","ממתיקים בכף-שתיים סוכר ובמעט וניל|Sweeten with 1–2 tbsp sugar and a little vanilla"],0],
+["17:55",6,"פורסים ומגישים|Carve and serve",["פורסים את ההודו נגד הסיבים|Slice the turkey against the grain","מוציאים את הסטאפינג|Take out the stuffing","הכול לשולחן|Everything to the table"],0],
+["18:00",6,"🦃 בתיאבון!|🦃 Enjoy!",["להנות!|Enjoy!"],0],
+["16:20",5,"תפוחי אדמה: הכנה|Potatoes: prep",["מקלפים וחותכים 1.5 ק״ג תפוחי אדמה|Peel and cut 1.5 kg potatoes","מקלפים בצל אחד ומחצים לשניים|Peel one onion and halve it","שמים בסיר עם 2 שיני שום, מכסים במים קרים ומשאירים על השיש עד 17:10|Put in a pot with 2 garlic cloves, cover with cold water and leave on the counter until 17:10"],0]
+];
+var H=[
+["בשר|Meat",["חזה הודו כשר ללא עצם, 1.8–2 ק״ג (עם עור או בלי)|Kosher boneless turkey breast, 1.8–2 kg (skin on or off)"]],
+["ירקות ופירות|Produce",["תפוחי אדמה אדומים 1.5 ק״ג|Red potatoes 1.5 kg","שעועית ירוקה 600–700 גרם|Green beans 600–700 g","דלעת/דלורית כ-1 ק״ג|Pumpkin/squash about 1 kg","בצל יבש גדול ×4 (אחד לפירה)|Large onions ×4 (one for the mash)","סלרי ×4 גבעולים|Celery ×4 stalks","תפוח גרני סמית ×1|Granny Smith apple ×1","פירות יער/חמוציות 350–400 גרם|Berries/cranberries 350–400 g","תפוז ×1–2|Orange ×1–2","שום 2 ראשים|Garlic ×2 heads","מרווה, טימין, פטרוזיליה, רוזמרין|Sage, thyme, parsley, rosemary"]],
+["מאפים ויבשים|Bakery & pantry",["חלה (עדיף מאתמול)|Challah (a day old is best)","בצק פריך מרודד פרווה|Pareve rolled pie dough","קרם קוקוס 400 מ״ל ×1 (×2 אם מקציפים ממנו)|Coconut cream 400 ml ×1 (×2 if whipping it)","שמנת צמחית להקצפה, רק אם כתוב עליה פרווה|Whipping cream, only if labeled pareve","חמוציות מיובשות 50 גרם|Dried cranberries 50 g","שקדים פרוסים 50 גרם|Sliced almonds 50 g","ציר עוף/ירקות כ-5 כוסות|Chicken/veg broth about 5 cups","קורנפלור (לגרייבי)|Cornstarch (for the gravy)"]],
+["מקרר ותבלינים|Fridge & spices",["ביצים ×4|Eggs ×4","שמן זית כ-1 כוס|Olive oil about 1 cup","חרדל דיז׳ון|Dijon mustard","מייפל (לא דבש אם יש תינוק)|Maple syrup (no honey if there is a baby)","סוכר חום כהה ¾ כוס|Dark brown sugar ¾ cup","סוכר לבן ¾ כוס|White sugar ¾ cup","קינמון, ג׳ינג׳ר, אגוז מוסקט, ציפורן, פפריקה|Cinnamon, ginger, nutmeg, clove, paprika","מלח גס, פלפל שחור, תמצית וניל|Coarse salt, black pepper, vanilla extract"]],
+["ציוד|Equipment",["מדחום בשר|Meat thermometer","נייר אפייה ונייר כסף|Parchment paper and foil","בלנדר מוט ומסננת|Stick blender and sieve","מגש אפייה ותבנית אמייל 24 ס״מ|Baking tray and 24 cm enamel pan"]]
+];
+var st={d:{},l:0},T=[],v="s",L=0,ctx,wl;
+try{var x=JSON.parse(localStorage.getItem("tg2")||"null");if(x)st=x}catch(e){}
+L=st.l||0;st.p=st.p||[];st.o=st.o||{};st.t=st.t||{};st.f=st.f||"";st.a=st.a||{};st.m=st.m||{};
+function t(s){return s.split("|")[L]}
+function $(i){return document.getElementById(i)}
+function sv(){try{localStorage.setItem("tg2",JSON.stringify(st))}catch(e){}}
+function dn(i){return S[i][3].every(function(_,j){return st.d[i+"_"+j]})}
+function ord(){var a=S.map(function(s,i){return i});a.sort(function(x,y){return (v=="r"?RK[S[x][1]]-RK[S[y][1]]:0)||(at(x)<at(y)?-1:at(x)>at(y)?1:x-y)});return a}
+function render(){
+ document.documentElement.lang=L?"en":"he";document.documentElement.dir=L?"ltr":"rtl";
+ $("tt").textContent=t(U.title);$("lg").textContent=L?"עב":"EN";
+ document.querySelectorAll("nav button").forEach(function(b){b.textContent=t(U[b.dataset.v])});
+ if(v=="w"){$("m").innerHTML=team();return}var h="",nx=-1;
+ if(v!="h"){
+  S.forEach(function(s,i){if(!dn(i)&&(!st.f||ow(i)==st.f)&&(nx<0||at(i)<at(nx)))nx=i});
+  var cur=-1;if(st.p.length)h+='<select onchange="sf(this.value)"><option value="">'+t(U.all)+'</option>'+st.p.map(function(n){return '<option'+(st.f==n?" selected":"")+'>'+esc(n)+'</option>'}).join("")+'</select>';
+  ord().forEach(function(i){var s=S[i],d=dn(i);if(st.f&&ow(i)!=st.f)return;
+   if(v=="r"&&s[1]!=cur){cur=s[1];h+="<h2>"+t(RN[cur])+(st.o[cur]?' <span class="ow">👤 '+esc(st.o[cur])+'</span>':'')+"</h2>"}
+   h+='<div class="it'+(d?" dn":"")+(i==nx?" next":"")+'"><div class="r"><span class="t"'+(st.m[i]?' style="text-decoration:underline"':'')+'>'+at(i)+'</span><span class="ti">'+t(s[2])+(ow(i)?' <span class="ow">👤 '+esc(ow(i))+'</span>':'')+(bad(i)?' <span class="ow" style="color:var(--al)">⚠️</span>':'')+'</span><input type="checkbox" '+(d?"checked":"")+' onchange="tg('+i+')"></div>';
+   s[3].forEach(function(x,j){var k=i+"_"+j;h+='<label class="sh'+(st.d[k]?" c":"")+'"><input type="checkbox" '+(st.d[k]?"checked":"")+' onchange="sb(\''+k+'\')"><span>'+t(x)+'</span></label>'});
+   if(s[4])h+='<button class="tb" onclick="go('+i+')">'+t(U.tm)+s[4]+t(U.min)+'</button>';
+   h+='<div class="r" style="gap:6px;margin-top:6px">⏰ <input type="time" value="'+at(i)+'" onchange="sm('+i+',this.value)">'+(st.m[i]?'<button class="tb" style="margin:0;padding:4px 10px" onclick="sm('+i+',\'\')">↺ '+S[i][0]+'</button>':'')+'</div>';if(st.p.length)h+='<div><select onchange="so('+i+',this.value)"><option value="">'+t(U.def)+(st.o[s[1]]?": "+esc(st.o[s[1]]):"")+'</option>'+st.p.map(function(n){return '<option'+(st.t[i]==n?" selected":"")+'>'+esc(n)+'</option>'}).join("")+'</select></div>';h+="</div>"});
+  h+='<button class="rs" onclick="rs()">'+t(U.rs)+'</button>';
+ }else{
+  H.forEach(function(c,ci){h+="<h2>"+t(c[0])+"</h2>";c[1].forEach(function(x,i){var k="h"+ci+"_"+i;h+='<label class="sh'+(st.d[k]?" c":"")+'"><input type="checkbox" '+(st.d[k]?"checked":"")+' onchange="sb(\''+k+'\')"><span>'+t(x)+'</span></label>'})});
+ }
+ $("m").innerHTML=h;
+}
+function esc(n){return String(n).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function ow(i){return st.t[i]||st.o[S[i][1]]||""}
+function team(){var h='<h2>'+t(U.pp)+'</h2><div class="r"><input type="text" id="pn" placeholder="'+t(U.ph)+'"><button class="tb" style="margin:0" onclick="ap()">'+t(U.add)+'</button></div>';
+ st.p.forEach(function(n,k){h+='<div class="r" style="padding:6px 0"><span class="ti">👤 '+esc(n)+'</span><button style="border:0;background:none;color:var(--tx);font-size:18px" onclick="dp('+k+')">✕</button></div><div class="r" style="gap:6px;padding-bottom:6px">'+t(U.av)+': '+t(U.fr)+'<input type="time" value="'+((st.a[n]||[])[0]||"")+'" onchange="sa('+k+',0,this.value)"> '+t(U.to)+'<input type="time" value="'+((st.a[n]||[])[1]||"")+'" onchange="sa('+k+',1,this.value)"></div>'});
+ h+='<h2>'+t(U.rc)+'</h2>';
+ RN.forEach(function(r,ci){h+='<div class="r" style="padding:6px 0"><span class="ti">'+t(r)+'</span><select onchange="sr('+ci+',this.value)"><option value="">'+t(U.none)+'</option>'+st.p.map(function(n){return '<option'+(st.o[ci]==n?" selected":"")+'>'+esc(n)+'</option>'}).join("")+'</select></div>'});
+ var bl=S.map(function(s,i){return i}).filter(bad);if(bl.length){h+='<h2>⚠️ '+t(U.cx)+'</h2>';bl.forEach(function(i){h+='<div style="padding:4px 0">'+at(i)+" · "+t(S[i][2])+" · 👤 "+esc(ow(i))+"</div>"})}h+='<h2>'+t(U.sy)+'</h2><textarea id="sc" rows="3" style="width:100%;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px"></textarea><div class="r" style="gap:8px"><button class="tb" onclick="ex()">'+t(U.ex)+'</button><button class="tb" onclick="im()">'+t(U.im)+'</button></div>';
+ return h}
+function ex(){var c=btoa(unescape(encodeURIComponent(JSON.stringify(st))));$("sc").value=c;try{navigator.clipboard.writeText(c)}catch(e){}$("sc").select()}
+function im(){try{var x=JSON.parse(decodeURIComponent(escape(atob($("sc").value.trim()))));Object.keys(x.d||{}).forEach(function(k){if(x.d[k])st.d[k]=true});st.p=x.p||st.p;st.o=x.o||st.o;st.t=x.t||st.t;st.m=x.m||st.m;st.a=x.a||st.a;sv();render()}catch(e){alert("Invalid code")}}
+function bad(i){var o=ow(i),a=o&&st.a[o];return !!(a&&((a[0]&&at(i)<a[0])||(a[1]&&at(i)>a[1])))}
+function at(i){return st.m[i]||S[i][0]}
+function sm(i,x){if(x&&x!=S[i][0])st.m[i]=x;else delete st.m[i];sv();render()}
+function sa(k,j,x){var n=st.p[k];st.a[n]=st.a[n]||["",""];st.a[n][j]=x;sv();render()}
+function ap(){var n=$("pn").value.trim();if(n&&st.p.indexOf(n)<0){st.p.push(n);sv();render()}}
+function dp(k){var n=st.p[k];st.p.splice(k,1);Object.keys(st.o).forEach(function(c){if(st.o[c]==n)delete st.o[c]});Object.keys(st.t).forEach(function(c){if(st.t[c]==n)delete st.t[c]});if(st.f==n)st.f="";delete st.a[n];sv();render()}
+function sr(c,n){if(n)st.o[c]=n;else delete st.o[c];sv()}
+function so(i,n){if(n)st.t[i]=n;else delete st.t[i];sv();render()}
+function sf(n){st.f=n;sv();render()}
+function tg(i){var a=!dn(i);S[i][3].forEach(function(_,j){st.d[i+"_"+j]=a});sv();render()}
+function sb(k){st.d[k]=!st.d[k];sv();render()}
+function rs(){if(confirm(t(U.cf))){st.d={};sv();render()}}
+function go(i){
+ try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}
+ try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){wl=w}).catch(function(){})}catch(e){}
+ T.push({i:i,e:Date.now()+S[i][4]*60000,f:0});draw()}
+function beep(){try{[0,.4,.8].forEach(function(d){var o=ctx.createOscillator();o.connect(ctx.destination);o.frequency.value=880;o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+.25)})}catch(e){}
+ try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}}
+function draw(){
+ $("timers").innerHTML=T.map(function(x,n){var r=Math.max(0,Math.round((x.e-Date.now())/1000));
+  return '<div class="tm'+(x.f?" done":"")+'"><span>'+at(x.i)+" "+t(S[x.i][2])+'</span><span>'+(x.f?t(U.done):Math.floor(r/60)+":"+("0"+r%60).slice(-2))+'</span><button onclick="T.splice('+n+',1);draw()">✕</button></div>'}).join("")}
+setInterval(function(){
+ var n=new Date();$("clock").textContent=("0"+n.getHours()).slice(-2)+":"+("0"+n.getMinutes()).slice(-2);
+ T.forEach(function(x){if(!x.f&&Date.now()>=x.e){x.f=1;beep()}});draw()},500);
+$("lg").onclick=function(){L=1-L;st.l=L;sv();render();draw()};
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){v=b.dataset.v;document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x==b)});render();window.scrollTo(0,0)}});
+render();
+</script>
+</body>
+</html>
